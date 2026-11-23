@@ -2,10 +2,31 @@ ja:
   activerecord:
     models:
       book: 本
-
     attributes:
       book:
         author: 著者
         memo: メモ
         picture: 画像
         title: タイトル
+      user:
+        email: メールアドレス
+        postal_code: 郵便番号
+        address: 住所
+        bio: 自己紹介
+
+  users:
+    logout: ログアウト
+    index:
+      title: ユーザー一覧
+    show:
+      title: ユーザー詳細
+    edit:
+      title: ユーザー情報の編集
+      update: 更新する
+      cancel_account: アカウントの削除
+      delete_account: アカウントを削除する
+      delete_confirmation: 本当にアカウントを削除しますか？
+      back: 戻る
+      leave_blank: 変更しない場合は空欄にしてください
+      minimum_password_length: "%{length}文字以上"
+      current_password_hint: 変更を確定するために必要です
