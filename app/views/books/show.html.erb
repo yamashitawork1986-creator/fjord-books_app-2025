@@ -10,3 +10,47 @@
 
   <%= button_to t('views.common.destroy', name: Book.model_name.human.downcase), @book, method: :delete %>
 </nav>
+
+<% text = t('views.comments.new') %>
+<h2><%= text %></h2>
+
+<% path = book_comments_path(@book) %>
+
+<%= form_with(model: @comment, url: path) do |form| %>
+  <%= form.text_area :body %>
+  <% text = t('views.comments.submit') %>
+  <%= form.submit text %>
+<% end %>
+
+<% text = t('views.comments.index') %>
+<h2><%= text %></h2>
+
+<% @comments.each do |comment| %>
+  <% body = comment.body %>
+  <p><%= body %></p>
+
+  <% date = comment.created_at %>
+  <% formatted_date = l(date, format: "%Y年%m月%d日 %H:%M") %>
+  <p><%= formatted_date %></p>
+
+  <% user = comment.user %>
+  <% name = user.name %>
+  <% result = name.present? %>
+
+  <% if result == true %>
+    <p><%= name %></p>
+  <% else %>
+    <p><%= user.email %></p>
+  <% end %>
+
+  <% login_user = current_user %>
+  <% login_user_id = login_user.id %>
+  <% author_id = comment.user_id %>
+
+  <% if login_user_id == author_id %>
+    <% text = t('views.comments.destroy') %>
+    <% id = comment.id %>
+    <% path = comment_path(id) %>
+    <%= button_to(text, path, method: :delete) %>
+  <% end %>
+<% end %>

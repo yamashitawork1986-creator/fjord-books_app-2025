@@ -1,0 +1,15 @@
+<h1>日報の編集</h1>
+
+<%= form_with(model: @report) do |form| %>
+ <div>
+    <%= form.label :title %>
+    <%= form.text_field :title %>
+  </div>
+  <div>
+    <%= form.label :body %>
+    <%= form.text_area :body %>
+  </div>
+    <div>
+        <%= form.submit "更新" %>
+    </div>
+<% end %>

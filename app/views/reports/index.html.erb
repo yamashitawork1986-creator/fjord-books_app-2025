@@ -1,0 +1,12 @@
+<h1>日報一覧</h1>
+
+<% text = "日報を新規作成する" %>
+<% path = new_report_path %>
+<p><%= link_to(text, path) %></p>
+
+<% @reports.each do |report| %>
+  <% title = report.title %>
+  <% id = report.id %>
+  <% path = report_path(id) %>
+  <p><%= link_to(title, path) %></p>
+<% end %>

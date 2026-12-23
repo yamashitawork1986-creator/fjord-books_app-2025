@@ -16,3 +16,11 @@ ja:
         address: 住所
         self_introduction: 自己紹介文
         avatar: ユーザ画像
+
+  # 今回の修正箇所
+  views:
+    comments:
+      new: コメント投稿
+      index: コメント一覧
+      submit: 投稿
+      destroy: コメントを削除する
