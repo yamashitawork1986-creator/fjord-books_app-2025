@@ -1,0 +1,75 @@
+<h1>日報詳細</h1>
+
+<h2><%= @report.title %></h2>
+
+<p><%= @report.body %></p>
+
+<p>投稿日：<%= l(@report.created_at, format: "%Y年%m月%d日") %></p>
+
+<% text = "日報一覧に戻る" %>
+<% path = reports_path %>
+<p><%= link_to(text, path) %></p>
+
+<% login_user_id = current_user.id %>
+<% author_id = @report.user_id %>
+
+<% if login_user_id == author_id %>
+  <% text = "日報を編集する" %>
+  <% id = @report.id %>
+  <% path = edit_report_path(id) %>
+  <p><%= link_to(text, path) %></p>
+
+  <% text = "日報を削除する" %>
+  <% id = @report.id %>
+  <% path = report_path(id) %>
+  <%= button_to(text, path, method: :delete) %>
+<% end %>
+
+<%# 今回の修正①：コメント投稿の見出し %>
+<% text = t('views.comments.new') %>
+<h2><%= text %></h2>
+
+<% path = report_comments_path(@report) %>
+
+<%= form_with(model: @comment, url: path) do |form| %>
+  <%= form.text_area :body %>
+
+  <%# 今回の修正②：投稿ボタン %>
+  <% text = t('views.comments.submit') %>
+  <%= form.submit text %>
+<% end %>
+
+<%# 今回の修正③：コメント一覧の見出し %>
+<% text = t('views.comments.index') %>
+<h2><%= text %></h2>
+
+<% @comments.each do |comment| %>
+  <% body = comment.body %>
+  <p><%= body %></p>
+
+  <% date = comment.created_at %>
+  <% formatted_date = l(date, format: "%Y年%m月%d日 %H:%M") %>
+  <p><%= formatted_date %></p>
+
+  <% user = comment.user %>
+  <% name = user.name %>
+  <% result = name.present? %>
+
+  <% if result == true %>
+    <p><%= name %></p>
+  <% else %>
+    <p><%= user.email %></p>
+  <% end %>
+
+  <% login_user = current_user %>
+  <% login_user_id = login_user.id %>
+  <% author_id = comment.user_id %>
+
+  <% if login_user_id == author_id %>
+    <%# 今回の修正④：コメント削除ボタン %>
+    <% text = t('views.comments.destroy') %>
+    <% id = comment.id %>
+    <% path = comment_path(id) %>
+    <%= button_to(text, path, method: :delete) %>
+  <% end %>
+<% end %>
