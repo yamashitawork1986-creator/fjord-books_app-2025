@@ -1,0 +1,54 @@
+  <h2><%= t("users.edit.title") %></h2>
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+  <%= render "devise/shared/error_messages", resource: resource %>
+
+  <div class="field">
+    <p><%= f.label :email %></p>
+    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
+  </div>
+
+  <div class="field">
+   <p><%= f.label :postal_code %></p>
+   <p><%= f.text_field :postal_code %></p>
+  </div>
+
+<div class="field">
+   <p><%= f.label :address %></p>
+   <p><%= f.text_field :address %></p>
+</div>
+
+<div class="field">
+   <p><%= f.label :bio %></p>
+   <p><%= f.text_area :bio %></p>
+</div>
+
+  <div class="field">
+    <%= f.label :password %> <i>（<%= t("users.edit.leave_blank") %>）</i>   <p><%= f.password_field :password, autocomplete: "new-password" %></p>
+    <% if @minimum_password_length %>
+    <p><em><%= t("users.edit.minimum_password_length", length: @minimum_password_length) %></em></p>    <% end %>
+  </div>
+
+  <div class="field">
+  <%= f.label :password_confirmation %>    <p>
+  <%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
+  </div>
+
+  <div class="field">
+  <%= f.label :current_password %> <i>（<%= t("users.edit.current_password_hint") %>）</i>    <p>
+  <%= f.password_field :current_password, autocomplete: "current-password" %></p>
+  </div>
+
+  <div class="actions">
+<%= f.submit t("users.edit.update") %>  </div>
+<% end %>
+
+<h3><%= t("users.edit.cancel_account") %></h3>
+
+<div>
+  <%= button_to t("users.edit.delete_account"),
+    registration_path(resource_name),
+    data: { turbo_confirm: t("users.edit.delete_confirmation") },
+    method: :delete %>
+</div>
+
+<%= link_to t("users.edit.back"), :back %>
