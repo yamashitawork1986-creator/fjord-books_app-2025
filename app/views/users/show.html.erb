@@ -1,4 +1,7 @@
-<h1><%= t("users.show.title") %></h1>
+<% title = t('views.common.title_show', name: User.model_name.human) %>
+<% content_for :title, title %>
+
+<h1><%= title %></h1>
 
 <p><%= User.human_attribute_name(:email) %>：<%= @user.email %></p>
 <p><%= User.human_attribute_name(:postal_code) %>：<%= @user.postal_code %></p>

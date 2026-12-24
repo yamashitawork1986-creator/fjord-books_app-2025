@@ -227,6 +227,7 @@ en:
       back: "Back to %{name}"
       delete_confirm: "Are you sure?"
       title_index: "%{name}"
+      title_show: "%{name} details"
       title_new: "New %{name}"
       title_edit: "Editing %{name}"
       error: error

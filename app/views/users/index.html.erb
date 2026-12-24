@@ -1,8 +1,11 @@
-<h1><%= t("users.index.title") %></h1>
+<% title = t('views.common.title_index', name: i18n_pluralize(User.model_name.human)) %>
+<% content_for :title, title %>
+
+<h1><%= title %></h1>
 
 <ul>
   <% @users.each do |user| %>
-<li><%= link_to user.email, user_path(user) %></li>
+    <li><%= link_to user.email, user_path(user) %></li>
   <% end %>
 </ul>
 <%= paginate @users %>
